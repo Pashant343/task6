@@ -1,0 +1,431 @@
+1. LinkedList and Performance Characteristics
+What is LinkedList?
+A LinkedList is a linear data structure in Java that stores elements in the form of nodes. Each node contains:
+- Data – stores the actual value.
+- Reference – connects to the next node and previous node.
+Java LinkedList is part of the java.util package.
+
+Syntax:
+LinkedList<Integer> list = new LinkedList<>();
+
+
+Types of LinkedList
+1. Singly LinkedList – Each node points to the next node.
+2. Doubly LinkedList – Each node points to both previous and next nodes.
+3. Circular LinkedList – The last node connects back to the first node.
+
+
+
+
+
+
+
+
+blog.algomaster.io
+
+
+Important LinkedList Methods
+Method	Description
+add()	Adds an element
+addFirst()	Adds element at beginning
+addLast()	Adds element at end
+remove()	Removes an element
+removeFirst()	Removes first element
+removeLast()	Removes last element
+get()	Retrieves an element
+getFirst()	Retrieves first element
+getLast()	Retrieves last element
+size()	Returns number of elements
+
+Performance Characteristics
+Operation	Performance
+Access by index	O(n)
+Search	O(n)
+Insert at beginning	O(1)
+Remove at beginning	O(1)
+Insert at end	O(1)
+Remove at end	O(1)
+
+Advantages:
+- Dynamic size.
+- Efficient insertion and deletion at the ends.
+- No need to shift elements when inserting or deleting.
+Disadvantages:
+- Slower random access.
+- Requires additional memory for references.
+- Searching takes more time.
+Real-life example: Music playlists, browser navigation and undo/redo operations.
+
+2. HashSet and TreeSet for Unique Elements
+What is Set?
+A Set is a collection in Java that does not allow duplicate elements.
+
+Java provides different Set implementations, including HashSet and TreeSet.
+A. HashSet
+A HashSet stores unique elements using a hash table.
+
+Syntax:
+HashSet<Integer> set = new HashSet<>();
+
+
+Characteristics:
+- Does not allow duplicate elements.
+- Does not maintain insertion order.
+- Allows one null element.
+- Provides efficient insertion, deletion and searching on average.
+Example:
+HashSet<Integer> set = new HashSet<>();
+
+set.add(10);
+set.add(20);
+set.add(30);
+set.add(10);
+
+System.out.println(set);
+
+
+Possible output:
+[20, 10, 30]
+
+
+B. TreeSet
+A TreeSet stores unique elements in sorted order using a tree-based structure.
+
+Syntax:
+TreeSet<Integer> set = new TreeSet<>();
+
+
+Characteristics:
+- Does not allow duplicate elements.
+- Stores elements in ascending sorted order by default.
+- Does not allow null elements.
+- Insertion, deletion and searching take O(log n) time.
+Example:
+TreeSet<Integer> set = new TreeSet<>();
+
+set.add(40);
+set.add(10);
+set.add(30);
+set.add(20);
+
+System.out.println(set);
+
+
+Output:
+[10, 20, 30, 40]
+
+
+Difference Between HashSet and TreeSet
+Feature	HashSet	TreeSet
+Ordering	No guaranteed order	Sorted order
+Duplicates	Not allowed	Not allowed
+Null	One null allowed	Null not allowed
+Performance	O(1) average	O(log n)
+Internal structure	Hash table	Balanced tree
+Best use	Fast lookup	Sorted unique data
+
+Real-life examples:
+- HashSet: Storing unique email addresses.
+- TreeSet: Storing unique student roll numbers in sorted order.
+
+3. Stack and Queue Data Structures
+A. Stack
+A Stack is a linear data structure that follows the LIFO principle.
+
+LIFO means Last In, First Out.
+
+The element inserted last will be removed first.
+
+
+
+
+
+
+
+
+wasilzafar.com
+
+
+Example:
+
+Imagine a stack of plates. The plate placed last is removed first.
+
+Important Stack Methods:
+Method	Description
+push()	Adds an element
+pop()	Removes the top element
+peek()	Returns the top element
+empty()	Checks whether stack is empty
+search()	Searches for an element
+
+Example:
+Stack<Integer> stack = new Stack<>();
+
+stack.push(10);
+stack.push(20);
+stack.push(30);
+
+System.out.println(stack.peek());
+System.out.println(stack.pop());
+
+
+Output:
+30
+30
+
+
+Applications:
+- Undo and redo operations.
+- Browser history.
+- Function calls.
+- Expression evaluation.
+B. Queue
+A Queue is a linear data structure that follows the FIFO principle.
+
+FIFO means First In, First Out.
+
+The element inserted first will be removed first.
+
+
+
+
+
+
+
+
+123microcontroller.com
+
+
+Example:
+
+Imagine people standing in a ticket booking line. The person who arrives first gets served first.
+
+Important Queue Methods:
+Method	Description
+offer()	Adds an element
+poll()	Removes the first element
+peek()	Returns the first element
+isEmpty()	Checks whether queue is empty
+size()	Returns number of elements
+
+Example:
+Queue<Integer> queue = new LinkedList<>();
+
+queue.offer(10);
+queue.offer(20);
+queue.offer(30);
+
+System.out.println(queue.peek());
+System.out.println(queue.poll());
+
+
+Output:
+10
+10
+
+
+Applications:
+- Printer job scheduling.
+- CPU task scheduling.
+- Customer service systems.
+- Message processing.
+Difference Between Stack and Queue
+Feature	Stack	Queue
+Principle	LIFO	FIFO
+Insertion	Top	Rear
+Deletion	Top	Front
+Main methods	push(), pop()	offer(), poll()
+Example	Stack of plates	Ticket line
+
+
+4. Comparable and Comparator Interfaces
+Java provides Comparable and Comparator interfaces to sort objects.
+A. Comparable Interface
+Comparable is used to define the natural ordering of objects.
+
+It belongs to the java.lang package.
+
+It uses the compareTo() method.
+
+Syntax:
+class Student implements Comparable<Student> {
+
+    public int compareTo(Student s) {
+        return this.age - s.age;
+    }
+}
+
+
+Characteristics:
+- Used for default or natural sorting.
+- Sorting logic is defined inside the class.
+- Uses the compareTo() method.
+- Generally supports one natural sorting order.
+B. Comparator Interface
+Comparator is used to define custom sorting logic.
+
+It belongs to the java.util package.
+
+It uses the compare() method.
+
+Syntax:
+Comparator<Student> c = new Comparator<Student>() {
+
+    public int compare(Student s1, Student s2) {
+        return s1.age - s2.age;
+    }
+};
+
+
+Characteristics:
+- Used for customized sorting.
+- Sorting logic is defined separately from the class.
+- Uses the compare() method.
+- Supports multiple sorting orders.
+Difference Between Comparable and Comparator
+Feature	Comparable	Comparator
+Package	java.lang	java.util
+Method	compareTo()	compare()
+Sorting	Natural sorting	Custom sorting
+Implementation	Inside the class	Separate class/object
+Sorting options	Usually one	Multiple
+Purpose	Default order	Customized order
+
+Real-life example:
+
+Suppose you have student records.
+- Comparable: Sort students by roll number.
+- Comparator: Sort students by name, age or marks.
+
+5. Collections Utility Class Methods
+What is Collections Class?
+The Collections class is a utility class in Java that provides predefined methods to perform operations on collections.
+
+It belongs to the java.util package.
+
+It is different from the Collection interface.
+Important Collections Methods
+Method	Description
+sort()	Sorts collection elements
+reverse()	Reverses element order
+shuffle()	Randomly rearranges elements
+max()	Returns maximum element
+min()	Returns minimum element
+frequency()	Counts occurrences
+swap()	Swaps two elements
+binarySearch()	Searches in a sorted list
+fill()	Replaces all list elements with a specified value
+
+Example:
+import java.util.*;
+
+class Demo {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        list.add(40);
+        list.add(10);
+        list.add(30);
+        list.add(20);
+
+        Collections.sort(list);
+        System.out.println("Sorted: " + list);
+
+        Collections.reverse(list);
+        System.out.println("Reversed: " + list);
+
+        System.out.println("Maximum: " +
+                           Collections.max(list));
+
+        System.out.println("Minimum: " +
+                           Collections.min(list));
+    }
+}
+
+
+Output:
+Sorted: [10, 20, 30, 40]
+Reversed: [40, 30, 20, 10]
+Maximum: 40
+Minimum: 10
+
+
+Applications:
+- Sorting student marks.
+- Finding maximum and minimum salaries.
+- Reversing records.
+- Randomizing quiz questions.
+
+6. Generic Programming Basics
+What is Generic Programming?
+Generics allow programmers to write classes, interfaces and methods that work with different data types.
+
+Generics provide type safety and reduce the need for type casting.
+
+They were introduced in Java 5.
+Why Do We Use Generics?
+Without generics:
+- Different types of objects can be stored together.
+- Explicit type casting may be required.
+- Type errors may occur at runtime.
+With generics:
+- We can specify the data type.
+- Type safety improves.
+- Code becomes reusable.
+- Unwanted type casting is reduced.
+Generic Class
+A generic class can work with different data types.
+
+Syntax:
+class Box<T> {
+
+    T value;
+
+    void set(T value) {
+        this.value = value;
+    }
+
+    T get() {
+        return value;
+    }
+}
+
+
+Here, T represents a type parameter.
+Example of Generics
+class Demo {
+    public static void main(String[] args) {
+
+        Box<Integer> b1 = new Box<>();
+        b1.set(100);
+
+        Box<String> b2 = new Box<>();
+        b2.set("Java");
+
+        System.out.println(b1.get());
+        System.out.println(b2.get());
+    }
+}
+
+
+Output:
+100
+Java
+
+
+Common Generic Type Parameters
+Symbol	Meaning
+T	Type
+E	Element
+K	Key
+V	Value
+N	Number
+
+Types of Generics
+1. Generic Class – A class that accepts different data types.
+2. Generic Method – A method that accepts different data types.
+3. Generic Interface – An interface that works with different data types.
+Real-life examples:
+
+- ArrayList
